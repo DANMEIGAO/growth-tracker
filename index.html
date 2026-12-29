@@ -3,62 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f6f8">
+<meta name="theme-color" content="#f7f7f5">
 <meta name="description" content="记录每天的计划、行动与成果，复盘每周的进展，观察每月的成长。">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>成长记录</title>
 <style>
-:root{--bg:#f4f5f7;--paper:#fff;--ink:#252b36;--muted:#858c98;--line:#e9ebef;--blue:#526a98;--blue-pale:#edf1f8;--green:#4c866d;--amber:#b7864d;--red:#b86666;--shadow:0 6px 24px rgba(32,42,62,.045)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 15px calc(88px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:#e7ecf5;color:var(--blue);display:grid;place-items:center;font-size:21px}.brand h1{font-size:20px;margin:0;font-weight:750}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px}.head-actions{display:flex;gap:7px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;color:#626c7a;font-size:12px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#e9ebef;padding:4px;border-radius:12px;margin-bottom:15px}.tab{border:0;background:transparent;color:#7e8591;border-radius:9px;padding:9px 5px;font-size:13px}.tab.active{background:#fff;color:#40577f;font-weight:700;box-shadow:0 1px 4px #0000000c}.panel{display:none}.panel.active{display:block}
-.card{background:var(--paper);border:1px solid #eef0f3;border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.card h2{font-size:15px;margin:0;font-weight:720}.sub{font-size:11px;color:var(--muted);margin-top:3px}.datebar,.periodbar{display:flex;align-items:center;gap:7px}.datebar button,.periodbar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;color:#667080}.datebar input{min-width:0;width:132px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px;font-size:12px;color:var(--ink)}
-.fieldlabel{display:block;font-size:11px;color:var(--muted);margin:9px 0 5px}.field{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);outline:none;font-size:13px}.field:focus{border-color:#9cabc7}.field.small{max-width:130px}textarea.field{min-height:55px;resize:vertical}.btn{border:1px solid var(--line);background:#fff;color:#586171;border-radius:10px;padding:9px 13px;font-size:12px}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.danger{color:var(--red)}.btn.full{width:100%}.savebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.status{font-size:11px;color:var(--green)}.muted{color:var(--muted)}
-.planform{background:#f8f9fb;border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0}.planrow{display:grid;grid-template-columns:minmax(0,1fr) 105px 105px;gap:8px;align-items:end}.planrow .field{min-width:0}.tasklist{display:grid;gap:10px;margin-top:12px}.taskcard{border:1px solid var(--line);border-radius:13px;padding:12px}.tasktop{display:flex;align-items:center;gap:9px}.tasktop .task-title{font-weight:650;flex:1;min-width:0}.tasktop .task-title.done{text-decoration:line-through;color:var(--muted)}.tasktime{font-size:11px;color:var(--muted);white-space:nowrap}.taskdetails{display:grid;grid-template-columns:115px 1fr;gap:8px;margin-top:10px}.taskdetails .field{font-size:12px}.task-actions{display:flex;justify-content:flex-end;margin-top:7px}.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#555f6e}.check input{width:18px;height:18px;accent-color:var(--blue)}.empty{text-align:center;padding:22px 8px;color:var(--muted);font-size:12px}.hint{font-size:11px;color:var(--muted);line-height:1.6}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#f8f9fb;border-radius:12px;padding:12px}.metric strong{display:block;font-size:22px;letter-spacing:-.4px}.metric span{font-size:11px;color:var(--muted)}.periodbar strong{font-size:13px;min-width:115px;text-align:center}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#f8f9fb;border-radius:9px;text-align:center;padding:8px 1px;font-size:10px;color:var(--muted)}.day b{display:block;color:var(--ink);font-size:14px;margin:3px 0}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#79a28b}.dot.off{background:#d9dde4}.barrow{display:grid;grid-template-columns:76px 1fr 54px;gap:8px;align-items:center;margin:12px 0;font-size:11px}.track{height:7px;border-radius:9px;background:#edf0f4;overflow:hidden}.fill{height:100%;background:#8799ba;border-radius:9px}.barval{text-align:right;color:#687383;font-variant-numeric:tabular-nums}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{color:var(--muted);font-weight:600}.sectiongap{margin-top:15px}.authscreen{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}.authbox{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:var(--shadow)}.authbox h2{margin:0 0 5px;font-size:20px}.authbox p{font-size:12px;color:var(--muted);margin:0 0 18px}.authbox .field{margin-bottom:10px}.authswitch{display:flex;gap:12px;margin:12px 0;color:var(--blue);font-size:12px}.authswitch button{border:0;background:none;color:inherit;padding:0}.hidden{display:none!important}.installhint{background:#edf1f8;border-radius:12px;padding:12px;font-size:11px;color:#586b8e;margin-bottom:13px}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:9px 16px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}.bottomnav button{border:0;background:none;color:#858c98;font-size:11px;display:grid;gap:3px;justify-items:center}.bottomnav button.active{color:var(--blue);font-weight:700}.bottomnav span{font-size:18px}.footnote{font-size:10px;color:#9aa0aa;text-align:center;padding:8px 0 15px}
-@media(min-width:650px){.app{padding-top:28px}.metrics{grid-template-columns:repeat(3,1fr)}.card{padding:19px}}
-@media(max-width:520px){.planrow{grid-template-columns:1fr 1fr}.planrow .taskname{grid-column:1/-1}.taskdetails{grid-template-columns:1fr}.datebar input{width:125px}.twocol{grid-template-columns:1fr}}
+:root{
+  --bg:#f7f7f5;--surface:#fff;--surface-soft:#f6f5f8;--ink:#292936;
+  --muted:#858493;--line:#ecebf0;--accent:#8175a7;--accent-dark:#6d618f;
+  --accent-soft:#f0edf6;--sage:#edf2ed;--blue-soft:#edf1f6;--sand:#f5f1eb;
+  --green:#668574;--red:#b87979;--shadow:0 5px 22px rgba(38,35,52,.045);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;letter-spacing:.01em}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 17px calc(100px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:0 2px 23px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:43px;height:43px;border-radius:15px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:22px}
+.brand h1{font-size:21px;line-height:1.25;margin:0;font-weight:720;letter-spacing:.015em}
+.brand p{display:none}
+.head-actions{display:flex;gap:7px}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 12px;color:#777585;font-size:12px}
+#installBtn,.installhint{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#eeedf0;padding:4px;border-radius:13px;margin-bottom:17px}
+.tab{border:0;background:transparent;color:#858391;border-radius:10px;padding:10px 5px;font-size:13px;transition:background .2s,color .2s}
+.tab.active{background:#fff;color:var(--accent-dark);font-weight:680;box-shadow:0 2px 7px rgba(42,38,58,.07)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--surface);border:1px solid rgba(231,229,236,.8);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.card h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.01em}
+.sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.datebar,.periodbar{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.datebar button,.periodbar button{width:31px;height:31px;border:1px solid var(--line);background:#fff;border-radius:10px;color:#777585;font-size:17px;line-height:1}
+.datebar input{min-width:0;width:130px;border:1px solid var(--line);background:#fafafd;border-radius:10px;padding:7px 8px;font-size:12px;color:var(--ink)}
+.fieldlabel{display:block;font-size:11px;color:#777585;margin:11px 0 6px;font-weight:600}
+.field{width:100%;border:1px solid #e9e8ee;border-radius:11px;padding:10px 12px;background:#fbfbfc;color:var(--ink);outline:none;font-size:13px;transition:border-color .18s,box-shadow .18s}
+.field:focus{border-color:#b7aecb;box-shadow:0 0 0 3px rgba(129,117,167,.09);background:#fff}
+.field::placeholder{color:#b1afba}
+.field.small{max-width:130px}
+textarea.field{min-height:62px;resize:vertical;line-height:1.55}
+.btn{border:1px solid #e8e6ed;background:#fff;color:#686777;border-radius:11px;padding:9px 13px;font-size:12px;font-weight:600;transition:all .18s}
+.btn:active,.iconbtn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 9px rgba(129,117,167,.16)}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn.danger{color:var(--red);background:#fffafa;border-color:#f0e5e5}
+.btn.full{width:100%}
+.savebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.status{font-size:11px;color:var(--green)}
+.muted{color:var(--muted)}
+.planform{background:linear-gradient(135deg,#f5f2f8 0%,#f7f7f8 100%);border:1px solid #eeebf2;border-radius:15px;padding:15px;margin:10px 0 20px}
+.planform strong{font-size:13px;color:#514a63}
+.planrow{display:grid;grid-template-columns:minmax(0,1fr) 105px 105px;gap:9px;align-items:end}
+.planrow .field{min-width:0;background:rgba(255,255,255,.85)}
+.sectiongap{margin-top:15px}
+.tasklist{display:grid;gap:10px;margin-top:12px;min-height:4px}
+.tasklist .empty{display:none}
+.taskcard{border:1px solid #ebe9ef;border-radius:15px;padding:14px;background:#fff;box-shadow:0 2px 9px rgba(40,36,54,.025)}
+.taskcard:nth-child(3n+1){border-left:3px solid #c9c1d9}
+.taskcard:nth-child(3n+2){border-left:3px solid #c5d2c9}
+.taskcard:nth-child(3n){border-left:3px solid #c6d0df}
+.tasktop{display:flex;align-items:center;gap:9px}
+.tasktop .task-title{font-weight:650;flex:1;min-width:0;background:#fbfafc;border-color:transparent;padding:8px 9px}
+.tasktop .task-title:focus{border-color:#e7e2ef;background:#fff}
+.tasktop .task-title.done{text-decoration:line-through;color:#a7a5af}
+.tasktime{font-size:11px;color:#898795;white-space:nowrap}
+.taskdetails{display:grid;grid-template-columns:125px 1fr;gap:10px;margin-top:11px;padding-top:11px;border-top:1px solid #f0eff3}
+.taskdetails .field{font-size:12px}
+.task-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#555f6e}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.empty{text-align:center;padding:22px 8px;color:var(--muted);font-size:12px}
+.hint{font-size:11px;color:var(--muted);line-height:1.6}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.metric{background:var(--surface-soft);border:1px solid #efedf2;border-radius:14px;padding:13px 14px}
+.metric:nth-child(3n+2){background:#f1f4f1}
+.metric:nth-child(3n){background:#f1f3f7}
+.metric strong{display:block;font-size:23px;line-height:1.3;letter-spacing:-.5px;font-weight:720;color:#393746}
+.metric span{font-size:11px;color:#858391}
+.periodbar strong{font-size:13px;min-width:112px;text-align:center;color:#575565}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:#f5f4f7;border-radius:10px;text-align:center;padding:9px 1px;font-size:10px;color:var(--muted)}
+.day b{display:block;color:var(--ink);font-size:14px;margin:3px 0;font-weight:650}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#88a18f}
+.dot.off{background:#d9d8de}
+.barrow{display:grid;grid-template-columns:76px 1fr 54px;gap:8px;align-items:center;margin:12px 0;font-size:11px}
+.track{height:7px;border-radius:9px;background:#eeedf1;overflow:hidden}
+.fill{height:100%;background:#a49ab9;border-radius:9px}
+.barval{text-align:right;color:#777585;font-variant-numeric:tabular-nums}
+.table{width:100%;border-collapse:collapse;font-size:12px}
+.table td,.table th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}
+.table th{color:var(--muted);font-weight:650;background:#faf9fb}
+.authscreen{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+.authbox{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 12px 40px rgba(38,35,52,.08)}
+.authbox h2{margin:0 0 6px;font-size:21px;font-weight:720}
+.authbox p{font-size:12px;color:var(--muted);margin:0 0 19px;line-height:1.6}
+.authbox .field{margin-bottom:10px}
+.authswitch{display:flex;gap:14px;margin:13px 0;color:var(--accent-dark);font-size:12px}
+.authswitch button{border:0;background:none;color:inherit;padding:0}
+.hidden{display:none!important}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(231,229,236,.9);padding:9px 16px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}
+.bottomnav button{border:0;background:none;color:#9694a0;font-size:11px;display:grid;gap:3px;justify-items:center;min-width:58px;padding:2px 8px}
+.bottomnav button.active{color:var(--accent-dark);font-weight:700}
+.bottomnav span{font-size:18px;line-height:1.2}
+.footnote{font-size:10px;color:#aaa8b1;text-align:center;padding:10px 0 15px}
+@media(min-width:650px){.app{padding-top:30px}.metrics{grid-template-columns:repeat(3,1fr)}.card{padding:20px}.taskdetails{grid-template-columns:145px 1fr}}
+@media(max-width:520px){
+  .app{padding-left:13px;padding-right:13px}
+  .planrow{grid-template-columns:1fr 1fr}
+  .planrow .taskname{grid-column:1/-1}
+  .taskdetails{grid-template-columns:1fr}
+  .datebar input{width:120px}
+  .twocol{grid-template-columns:1fr}
+  .card{padding:15px;border-radius:16px}
+  .cardhead{align-items:flex-start}
+  .cardhead:has(.datebar){align-items:center}
+  .tasktime{font-size:10px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo">✦</div><div><h1>成长记录</h1><p>每日计划 · 阶段成果 · 持续复盘</p></div></div><div class="head-actions"><button class="iconbtn" id="installBtn" hidden>＋ 安装</button><button class="iconbtn" id="exportBtn">导出</button><button class="iconbtn" id="accountBtn">账户</button></div></header>
-<div id="installHint" class="installhint hidden">将成长记录添加到手机桌面，下次可以像打开 APP 一样使用。<button class="btn" id="installNow" style="margin-left:8px">立即安装</button></div>
+<header>
+  <div class="brand"><div class="logo">✦</div><div><h1>成长记录</h1><p>每日计划 · 阶段成果 · 持续复盘</p></div></div>
+  <div class="head-actions"><button class="iconbtn" id="installBtn" hidden>＋ 安装</button><button class="iconbtn" id="exportBtn">导出</button><button class="iconbtn" id="accountBtn">账户</button></div>
+</header>
+<div id="installHint" class="installhint hidden" aria-hidden="true"><button class="btn" id="installNow" hidden>安装</button></div>
 <nav class="tabs"><button class="tab active" data-tab="daily">每日记录</button><button class="tab" data-tab="weekly">每周复盘</button><button class="tab" data-tab="monthly">月度总结</button></nav>
 <section id="daily" class="panel active">
- <div class="card">
-  <div class="cardhead"><div><h2>每日计划与记录</h2><div class="sub">晚上选择明天的日期，提前安排任务；当天记录实际完成情况</div></div><div class="datebar"><button id="prevDay">‹</button><input id="date" type="date"><button id="nextDay">›</button></div></div>
-  <div class="planform">
-   <div><strong style="font-size:13px">添加任务</strong><div class="hint">任务由你自由决定，不再预设固定类别。开始和结束时间可以选填。</div></div>
-   <div class="planrow sectiongap">
-    <div class="taskname"><label class="fieldlabel" for="newTaskTitle">任务名称</label><input class="field" id="newTaskTitle" maxlength="120" placeholder="例如：修改论文摘要"></div>
-    <div><label class="fieldlabel" for="newTaskStart">开始时间</label><input class="field" id="newTaskStart" type="time"></div>
-    <div><label class="fieldlabel" for="newTaskEnd">结束时间</label><input class="field" id="newTaskEnd" type="time"></div>
-   </div>
-   <div class="savebar"><span class="hint">计划可随时调整</span><button class="btn primary" id="addTask">＋ 添加任务</button></div>
+  <div class="card">
+    <div class="cardhead"><div><h2>每日计划与记录</h2></div><div class="datebar"><button id="prevDay">‹</button><input id="date" type="date"><button id="nextDay">›</button></div></div>
+    <div class="planform">
+      <div><strong>添加任务</strong></div>
+      <div class="planrow sectiongap">
+        <div class="taskname"><label class="fieldlabel" for="newTaskTitle">任务名称</label><input class="field" id="newTaskTitle" maxlength="120" placeholder="例如：修改论文摘要"></div>
+        <div><label class="fieldlabel" for="newTaskStart">开始时间</label><input class="field" id="newTaskStart" type="time"></div>
+        <div><label class="fieldlabel" for="newTaskEnd">结束时间</label><input class="field" id="newTaskEnd" type="time"></div>
+      </div>
+      <div class="savebar"><span></span><button class="btn primary" id="addTask">＋ 添加任务</button></div>
+    </div>
+    <div class="cardhead" style="margin-top:17px"><div><h2 id="taskListTitle">今日任务清单</h2><div class="sub" id="taskSummary">还没有安排任务</div></div><button class="btn" id="carryTasks">复制前一天未完成任务</button></div>
+    <div id="taskList" class="tasklist"><div class="empty"></div></div>
+    <div class="twocol sectiongap">
+      <div><label class="fieldlabel" for="dailyWin">今天最重要的一个成果</label><textarea class="field" id="dailyWin" placeholder="今天真正完成了什么？"></textarea></div>
+      <div><label class="fieldlabel" for="dailyAdjust">今天需要调整的地方</label><textarea class="field" id="dailyAdjust" placeholder="问题与改进方向……"></textarea></div>
+    </div>
+    <div class="savebar"><span class="status" id="dailyStatus">尚未保存</span><button class="btn primary" id="saveDay">保存今日记录</button></div>
   </div>
-  <div class="cardhead" style="margin-top:17px"><div><h2 id="taskListTitle">今日任务清单</h2><div class="sub" id="taskSummary">还没有安排任务</div></div><button class="btn" id="carryTasks">复制前一天未完成任务</button></div>
-  <div id="taskList" class="tasklist"><div class="empty">还没有任务。可以在上方添加，也可以提前选择明天的日期制定计划。</div></div>
-  <div class="twocol sectiongap"><div><label class="fieldlabel" for="dailyWin">今天最重要的一个成果</label><textarea class="field" id="dailyWin" placeholder="今天真正完成了什么？"></textarea></div><div><label class="fieldlabel" for="dailyAdjust">今天需要调整的地方</label><textarea class="field" id="dailyAdjust" placeholder="问题与改进方向……"></textarea></div></div>
-  <div class="savebar"><span class="status" id="dailyStatus">尚未保存</span><button class="btn primary" id="saveDay">保存今日记录</button></div>
- </div>
- <div class="card"><div class="cardhead"><h2>本周进度</h2><button class="btn" id="toWeek">查看周总结 →</button></div><div class="metrics" id="dailyStats"></div></div>
+  <div class="card"><div class="cardhead"><h2>本周进度</h2><button class="btn" id="toWeek">查看周总结 →</button></div><div class="metrics" id="dailyStats"></div></div>
 </section>
 <section id="weekly" class="panel">
- <div class="card"><div class="cardhead"><div><h2>每周复盘</h2><div class="sub">根据每日任务与完成记录自动汇总</div></div><div class="periodbar"><button id="prevWeek">‹</button><strong id="weekTitle"></strong><button id="nextWeek">›</button></div></div><div class="days" id="weekDays"></div></div>
- <div class="card"><h2>本周任务统计</h2><div class="metrics sectiongap" id="weekMetrics"></div></div>
- <div class="card"><h2>每日成果摘要</h2><div id="weekWins" class="sectiongap"></div></div>
- <div class="card"><h2>本周复盘</h2><label class="fieldlabel" for="weekWin">本周最有价值的成果</label><textarea class="field" id="weekWin" placeholder="本周真正完成了什么？"></textarea><label class="fieldlabel" for="weekImprove">下周最需要改进的一件事</label><textarea class="field" id="weekImprove" placeholder="下周准备怎样调整？"></textarea><div class="savebar"><span class="status" id="weekStatus"></span><button class="btn primary" id="saveWeek">保存周复盘</button></div></div>
+  <div class="card"><div class="cardhead"><div><h2>每周复盘</h2><div class="sub">每日任务与完成情况</div></div><div class="periodbar"><button id="prevWeek">‹</button><strong id="weekTitle"></strong><button id="nextWeek">›</button></div></div><div class="days" id="weekDays"></div></div>
+  <div class="card"><h2>本周任务统计</h2><div class="metrics sectiongap" id="weekMetrics"></div></div>
+  <div class="card"><h2>每日成果摘要</h2><div id="weekWins" class="sectiongap"></div></div>
+  <div class="card"><h2>本周复盘</h2><label class="fieldlabel" for="weekWin">本周最有价值的成果</label><textarea class="field" id="weekWin" placeholder="本周真正完成了什么？"></textarea><label class="fieldlabel" for="weekImprove">下周最需要改进的一件事</label><textarea class="field" id="weekImprove" placeholder="下周准备怎样调整？"></textarea><div class="savebar"><span class="status" id="weekStatus"></span><button class="btn primary" id="saveWeek">保存周复盘</button></div></div>
 </section>
 <section id="monthly" class="panel">
- <div class="card"><div class="cardhead"><div><h2>月度成长仪表盘</h2><div class="sub">整月任务与完成情况自动汇总</div></div><div class="periodbar"><button id="prevMonth">‹</button><strong id="monthTitle"></strong><button id="nextMonth">›</button></div></div><div class="metrics" id="monthMetrics"></div></div>
- <div class="card"><h2>每周完成趋势</h2><div id="monthTrend" class="sectiongap"></div></div>
- <div class="card"><h2>本月成果清单</h2><div id="monthWins" class="sectiongap"></div></div>
- <div class="card"><h2>月度复盘</h2><label class="fieldlabel" for="monthWin">本月最重要的进步 / 结果</label><textarea class="field" id="monthWin" placeholder="本月有哪些实质性进展？"></textarea><label class="fieldlabel" for="monthNext">下个月的核心目标</label><textarea class="field" id="monthNext" placeholder="写下最重要的 1–3 个目标"></textarea><div class="savebar"><span class="status" id="monthStatus"></span><button class="btn primary" id="saveMonth">保存月度复盘</button></div></div>
+  <div class="card"><div class="cardhead"><div><h2>月度成长仪表盘</h2><div class="sub">整月任务与完成情况</div></div><div class="periodbar"><button id="prevMonth">‹</button><strong id="monthTitle"></strong><button id="nextMonth">›</button></div></div><div class="metrics" id="monthMetrics"></div></div>
+  <div class="card"><h2>每周完成趋势</h2><div id="monthTrend" class="sectiongap"></div></div>
+  <div class="card"><h2>本月成果清单</h2><div id="monthWins" class="sectiongap"></div></div>
+  <div class="card"><h2>月度复盘</h2><label class="fieldlabel" for="monthWin">本月最重要的进步 / 结果</label><textarea class="field" id="monthWin" placeholder="本月有哪些实质性进展？"></textarea><label class="fieldlabel" for="monthNext">下个月的核心目标</label><textarea class="field" id="monthNext" placeholder="写下最重要的 1–3 个目标"></textarea><div class="savebar"><span class="status" id="monthStatus"></span><button class="btn primary" id="saveMonth">保存月度复盘</button></div></div>
 </section>
-<div class="footnote">任务与复盘可保存在本机或同步到个人云端；建议定期导出备份。</div>
+<div class="footnote">个人成长记录</div>
 </div>
 <nav class="bottomnav"><button class="active" data-tab="daily"><span>☑</span>每日</button><button data-tab="weekly"><span>▤</span>每周</button><button data-tab="monthly"><span>▥</span>月度</button></nav>
 <div id="auth" class="authscreen"><div class="authbox"><div class="logo" style="margin-bottom:14px">✦</div><h2 id="authTitle">登录成长记录</h2><p>登录后，你的记录会保存在个人云端，并可在不同设备间同步。</p><input class="field" id="email" type="email" autocomplete="email" placeholder="邮箱地址"><input class="field" id="password" type="password" autocomplete="current-password" placeholder="密码（至少 6 位）"><button class="btn primary full" id="authSubmit">登录</button><div class="authswitch"><button id="switchAuth">没有账号？创建账号</button><button id="localMode">先体验本地模式</button></div><div class="sub" id="authMsg">云端同步需要先配置 Supabase 项目。未配置时可先使用本地模式体验。</div></div></div>
 <script type="module" src="./app.js?v=4"></script>
-</body></html>
+</body>
+</html>
