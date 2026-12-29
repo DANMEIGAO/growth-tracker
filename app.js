@@ -83,4 +83,32 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 async function install(){if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;}else alert('iPhone：请在 Safari 中点“分享”→“添加到主屏幕”。Android：请在浏览器菜单中选择“安装应用”或“添加到主屏幕”。');}
 $('installBtn').onclick=install;$('installNow').onclick=install;
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`成长记录备份_${today()}.json`;a.click();URL.revokeObjectURL(a.href);};
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        './sw.js',
+        { updateViaCache: 'none' }
+      );
+
+      await registration.update();
+
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+
+        if (worker) {
+          worker.addEventListener('statechange', () => {
+            if (
+              worker.state === 'activated' &&
+              navigator.serviceWorker.controller
+            ) {
+              window.location.reload();
+            }
+          });
+        }
+      });
+    } catch (error) {
+      console.error('网页更新检查失败：', error);
+    }
+  });
+}
